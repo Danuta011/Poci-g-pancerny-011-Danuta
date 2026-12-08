@@ -1,0 +1,403 @@
+
+html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pociąg Pancerny nr 11 „Danuta” | 1919–1939</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #141614;
+            --bg-panel: #1e211e;
+            --bg-card: #262a26;
+            --accent-gold: #c5a059;
+            --accent-khaki: #6b705c;
+            --text-main: #e8e6e1;
+            --text-muted: #a3a39e;
+            --border-steel: #3a3f3a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Nawigacja */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(20, 22, 20, 0.95);
+            border-bottom: 1px solid var(--border-steel);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Sekcja Hero */
+        header {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 10% 4rem;
+            background: linear-gradient(rgba(20, 22, 20, 0.8), rgba(20, 22, 20, 0.95)),
+                        repeating-linear-gradient(45deg, #1b1e1b 0px, #1b1e1b 10px, #161816 10px, #161816 20px);
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        header p {
+            max-width: 700px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--accent-gold);
+            color: #141614;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #d8b46c;
+        }
+
+        /* Kontener główny */
+        section {
+            padding: 5rem 10%;
+            border-bottom: 1px solid var(--border-steel);
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 1rem;
+        }
+
+        /* Oś czasu */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .timeline-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-steel);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-year {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .timeline-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Interaktywny Schemat Składu */
+        .train-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+        }
+
+        .wagon-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-steel);
+            color: var(--text-main);
+            padding: 1rem;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            flex: 1 1 140px;
+            text-align: center;
+        }
+
+        .wagon-btn:hover, .wagon-btn.active {
+            border-color: var(--accent-gold);
+            background: #2f332c;
+            color: var(--accent-gold);
+        }
+
+        .wagon-details {
+            background: var(--bg-panel);
+            border: 1px solid var(--accent-gold);
+            padding: 2rem;
+            min-height: 160px;
+        }
+
+        .wagon-details h3 {
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Dane techniczne tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-panel);
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-steel);
+        }
+
+        th {
+            color: var(--accent-gold);
+            font-family: 'JetBrains Mono', monospace;
+            width: 35%;
+        }
+
+        /* Bitwa nad Bzurą */
+        .bzura-box {
+            background: var(--bg-panel);
+            border-left: 4px solid #8c2f2f;
+            padding: 2rem;
+        }
+
+        .bzura-box h3 {
+            margin-bottom: 1rem;
+            color: #e06c6c;
+        }
+
+        /* Stopka */
+        footer {
+            text-align: center;
+            padding: 3rem 10%;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            section {
+                padding: 3.5rem 6%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">P.P. NR 11 „DANUTA”</div>
+        <ul class="nav-links">
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#sklad">Skład pociągu</a></li>
+            <li><a href="#dane">Dane techniczne</a></li>
+            <li><a href="#bzura">Bitwa nad Bzurą</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <span class="badge">WOJSKO POLSKIE • 1919–1939</span>
+        <h1>Pociąg Pancerny „Danuta”</h1>
+        <p>Zdobyty przez powstańców wielkopolskich pod Rynarzewem, zasłużony w wojnie polsko-bolszewickiej, walczący do ostatniego pocisku we wrześniu 1939 roku.</p>
+        <a href="#historia" class="btn">Poznaj szlak bojowy</a>
+    </header>
+
+    <section id="historia">
+        <h2>Szlak Bojowy (1919–1939)</h2>
+        <div class="timeline">
+            <div class="timeline-card">
+                <span class="timeline-year">16 LUTEGO 1919</span>
+                <h3>Zdobycie pod Rynarzewem</h3>
+                <p>Powstańcy wielkopolscy rozbijają niemiecki pociąg pancerny P.22. Zdobyty tabor staje się podstawą do sformowania w Poznaniu polskiego składu nazwanego „Danuta”.</p>
+            </div>
+            <div class="timeline-card">
+                <span class="timeline-year">1919–1920</span>
+                <h3>Wojna polsko-bolszewicka</h3>
+                <p>Jako P.P. 9 pociąg walczy na froncie litewsko-białoruskim (m.in. nad rzeką Łań i pod Żabinką). W sierpniu 1920 r. broni przedpola Warszawy w rejonie Wołomina i Mińska Mazowieckiego.</p>
+            </div>
+            <div class="timeline-card">
+                <span class="timeline-year">1921–1938</span>
+                <h3>Okres międzywojenny</h3>
+                <p>Skład zostaje gruntownie zmodernizowany i znormalizowany. Służy w Dywizjonie Ćwiczebnym w Jabłonnie oraz w 1. Dywizjonie Pociągów Pancernych jako jednostka szkolna i bojowa.</p>
+            </div>
+            <div class="timeline-card">
+                <span class="timeline-year">WRZESIEŃ 1939</span>
+                <h3>Kampania wrześniowa</h3>
+                <p>Zmobilizowany jako Pociąg Pancerny nr 11 w składzie Armii „Poznań”. Osłania odwrót wojsk z Wielkopolski, a następnie bierze udział w krwawych walkach nad Bzurą. Działonowym prawdopodobnie był  Józef Kowalik urodzony 15.lutego 1915 roku w Rożkach. Siódmego października 1937 roku został powołany do odbycia służby wojskowej do Pierwszego Dywizjonu Pociągów Pancernych w Legionowie. Nazwa specjalizacji wojskowej - obsługa dział szturmowych, funkcja celowniczy. Historia służby wojskowej :07.10.1937r – strzelec szeregowy, 01.09.1938r awans na starszego strzelca zastępca drużynowego, po ukończeniu szkoły podoficerskiej 10.12.1938 r. został awansowany do stopnia kaprala oraz został dowódcą drużyny. 5 lipca 1939 roku został zorganizowany na pociągu pancernym, bojowym (najprawdopodobniej nr 11 dawnym „Danuta” – wynika to z miejsc pobytu Józefa Kowalika oraz zbieżności pobytu pociągu Pancernego „Danuta”), gdzie powierzono mu stanowisko działonowego i przewieziono w rejon granicy polsko-niemieckiej w okolicach Nakła, Kcynia. Z chwilą wybuchu wojny jego pociąg staczał wiele walk z Niemcami. Brał czynny udział w wojnie Bydgoszcz na Pomorzu nad Bzurą, gdzie jego pociąg został rozbity a on sam został ranny i dostał się do niewoli niemieckiej na terenach Polski. Ze względu na status rannego 30.10.1939 roku dostał przepustkę od władz niemieckich na skutek czego pozostał w kraju i wrócił do domu. Po wojnie odznaczony medalem za udział w wojnie obronnej 1939.
+ </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sklad">
+        <h2>Interaktywny Skład Bojowy (1939)</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Kliknij wybrany element składu, aby poznać jego rolę i uzbrojenie:</p>
+        
+        <div class="train-diagram">
+            <button class="wagon-btn active" onclick="showWagon(0, this)">[1] Platforma</button>
+            <button class="wagon-btn" onclick="showWagon(1, this)">[2] Wagon Art.</button>
+
+[3] Parowóz Ti3
+[4] Wagon Szturm.
+[5] Wagon Art.
+[6] Drezyny
+Platforma kontrolna (przednia i tylna)
+Nieopancerzona platforma kolejowa pchana na czole składu. Jej głównym zadaniem była ochrona właściwych wagonów bojowych przed wybuchem min kolejowych oraz przewożenie materiałów naprawczych (szyn, podkładów i narzędzi saperskich).
+Specyfikacja Techniczna (1939)
+
+Oznaczenie taktyczne
+	Pociąg Pancerny nr 11 (dawniej P.P. 9)
+Dowódca (wrzesień 1939)
+	kpt. br. panc. Bolesław Korobowicz
+Parowóz pancerny
+	Ti3 (dawny pruski G5.4) z tendrem 12C1, opancerzony płytami stalowymi
+Uzbrojenie artyleryjskie
+	2 armaty polowe kal. 75 mm wz. 02/26 oraz 2 haubice kal. 100 mm wz. 14/19P
+Broń maszynowa
+	Ok. 20 ciężkich karabinów maszynowych (ckm wz. 08) w wieżach i strzelnicach bocznych
+Pluton drezyn pancernych
+	2 czołgi rozpoznawcze TK-3 oraz 4–5 tankietek TKS na prowadnicach szynowych
+Załoga
+	Ok. 120–130 oficerów, podoficerów i szeregowych
+
+Ostatnia Walka nad Bzurą
+
+14–16 września 1939 r. – Rejon Łowicza i Jackowic
+W kulminacyjnej fazie Bitwy nad Bzurą „Danuta” wspierała ogniem natarcie polskiej piechoty (m.in. 26. i 16. Dywizji Piechoty) na linii Łowicz – Jackowice – Sobota. Pociąg skutecznie zwalczał niemieckie punkty oporu i pojazdy pancerne, wielokrotnie odpierając ataki lotnicze Luftwaffe.
+, wobec załamania się natarcia i odcięcia dróg odwrotu, pociąg podjął próbę przebicia się w kierunku Kutna. Pod Jackowicami skład wpadł w zasadzkę niemieckiej artylerii przeciwpancernej i czołgów. Po bezpośrednich trafieniach w parowóz i wyczerpaniu amunicji artyleryjskiej dowódca rozkazał zniszczyć uzbrojenie i wysadzić skład, aby nie wpadł w ręce wroga. Ocalała załoga dołączyła do oddziałów piechoty przebijających się do Warszawy.
+Opracowanie historyczne poświęcone pamięci żołnierzy Pociągu Pancernego nr 11 „Danuta”.
+const wagons = [
+{
+title: "Platforma kontrolna (przednia i tylna)",
+desc: "Nieopancerzona platforma kolejowa pchana na czole składu. Jej głównym zadaniem była ochrona właściwych wagonów bojowych przed wybuchem min kolejowych oraz przewożenie materiałów naprawczych (szyn, podkładów i narzędzi saperskich)."
+},
+{
+title: "Wagon artyleryjski (czołowy)",
+desc: "Ciężki czteroosiowy wagon opancerzony blachą stalową o grubości do 20–25 mm. Wyposażony w dwie obrotowe wieże artyleryjskie: jedną z armatą 75 mm oraz drugą z haubicą 100 mm, wspierane przez ciężkie karabiny maszynowe."
+},
+{
+title: "Parowóz pancerny Ti3",
+desc: "Serce składu – lokomotywa towarowa przebudowana na opancerzoną w zakładach w Warszawie. Na dachu budki maszynisty znajdowała się opancerzona wieżyczka obserwacyjno-dowódcza połączona systemem sygnalizacji z wagonami bojowymi."
+},
+{
+title: "Wagon szturmowy (desantowy)",
+desc: "Przeznaczony dla oddziału wypadowego piechoty (ok. 30 żołnierzy z rkm-ami i granatami), zadaniem którego było zabezpieczanie torowiska, likwidacja zasadzek oraz rozpoznanie terenu. Wewnątrz znajdowała się także radiostacja dalekiego zasięgu."
+},
+{
+title: "Wagon artyleryjski (tylny)",
+desc: "Drugi wagon artyleryjski o identycznej konstrukcji jak czołowy. Pozwalał na prowadzenie zmasowanego ognia w obu kierunkach jazdy oraz niezależne ostrzeliwanie celów po obu stronach nasypu kolejowego."
+},
+{
+title: "Pluton drezyn pancernych",
+desc: "Zespół rozpoznawczy składający się z czołgów TK-3 i tankietek TKS umieszczonych na specjalnych prowadnicach szynowych. W razie potrzeby czołgi mogły w ciągu kilkudziesięciu sekund zjechać z prowadnic i działać w terenie."
+}
+];
+function showWagon(index, btnElement) {
+document.querySelectorAll('.wagon-btn').forEach(btn => btn.classList.remove('active'));
+btnElement.classList.add('active');
+const infoBox = document.getElementById('wagon-info');
+infoBox.innerHTML = `
+${wagons[index].title}
+${wagons[index].desc}
+`;
+}
+
+
+
+### Co zawiera projekt?
+* **Responsywność i typografia:** Układ automatycznie dopasowuje się do ekranów komputerów i smartfonów, korzystając z czcionek o charakterze klasycznym (*Cinzel*) oraz technicznym (*JetBrains Mono*).
+* **Interaktywny schemat pociągu:** Użytkownik może klikać poszczególne człony składu (platformy, wagony artyleryjskie, parowóz Ti3, wagon szturmowy, drezyny), aby dynamicznie wyświetlać ich opis.
+* **Sekcje tematyczne:** Przejrzysty podział na oś czasu (1919–1939), tabelę danych taktyczno-technicznych oraz opis ostatniej walki pod Jackowicami.
+
+<FollowUp>
+Chcesz rozbudować tę stronę o dodatkowe elementy, na przykład:
+* **Galerię zdjęć archiwalnych** (z miejscem na własne pliki graficzne i podpisami)
+* **Interaktywną mapę szlaku bojowego** z września 1939 roku
+* **Rozbicie na osobne podstrony** (np. *Załoga i dowódcy*, *Bibliografia*)
+
+Daj znać, a przygotuję zaktualizowany kod.
+</FollowUp>
